@@ -1,0 +1,53 @@
+# Routes
+# This file defines all application routes (Higher priority routes first)
+# ~~~~
+
+# Home page
+GET     /                                               controllers.HomeController.index
+
+# Produtores Rurais
+GET     /api/produtores                                 controllers.ProdutorRuralController.list
+POST    /api/produtores                                 controllers.ProdutorRuralController.create
+GET     /api/produtores/:id                             controllers.ProdutorRuralController.get(id: Long)
+PUT     /api/produtores/:id                             controllers.ProdutorRuralController.update(id: Long)
+DELETE  /api/produtores/:id                             controllers.ProdutorRuralController.delete(id: Long)
+
+# Fazendasb
+GET     /api/fazendas                                   controllers.FazendaController.list
+POST    /api/fazendas                                   controllers.FazendaController.create
+GET     /api/fazendas/:id                               controllers.FazendaController.get(id: Long)
+PUT     /api/fazendas/:id                               controllers.FazendaController.update(id: Long)
+DELETE  /api/fazendas/:id                               controllers.FazendaController.delete(id: Long)
+
+# Fazendas por produtor
+GET     /api/produtores/:produtorId/fazendas            controllers.FazendaController.listByProdutor(produtorId: Long)
+
+# Safras
+GET     /api/safras                                     controllers.SafraController.list
+GET     /api/safras/ativas                              controllers.SafraController.listActive
+POST    /api/safras                                     controllers.SafraController.create
+GET     /api/safras/:id                                 controllers.SafraController.get(id: Long)
+PUT     /api/safras/:id                                 controllers.SafraController.update(id: Long)
+DELETE  /api/safras/:id                                 controllers.SafraController.delete(id: Long)
+
+# Culturas Plantadas
+GET     /api/culturas                                   controllers.CulturaPlantadaController.list
+POST    /api/culturas                                   controllers.CulturaPlantadaController.create
+GET     /api/culturas/:id                               controllers.CulturaPlantadaController.get(id: Long)
+PUT     /api/culturas/:id                               controllers.CulturaPlantadaController.update(id: Long)
+DELETE  /api/culturas/:id                               controllers.CulturaPlantadaController.delete(id: Long)
+
+# Culturas por fazenda
+GET     /api/fazendas/:fazendaId/culturas                controllers.CulturaPlantadaController.listByFazenda(fazendaId: Long)
+
+# Culturas por safra
+GET     /api/safras/:safraId/culturas                   controllers.CulturaPlantadaController.listBySafra(safraId: Long)
+
+# Dashboard
+GET     /api/dashboard                                  controllers.DashboardController.dashboard
+
+# Health Check
+GET     /api/health                                     controllers.HealthController.health
+
+# Map static resources from the /public folder to the /assets URL path
+GET     /assets/*file                                   controllers.Assets.versioned(path="/public", file: Asset)
